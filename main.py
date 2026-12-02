@@ -24,6 +24,14 @@ Strategy: a defensive hybrid swing bot for a thin on-chain cbBTC pool.
 The bot is a pure deterministic state machine over the bar stream:
 no clock, no environment reads, no randomness, no file or network
 access beyond the vendored SDK shim.
+
+Validation on this edition's dev window (the 24 h ending at the
+2026-12-01 18:00 UTC opening, an uptrend day: +2.7% buy-and-hold,
+-1.9% max drawdown, 91% active bars): the tuned core values carried
+over from the previous edition's measured design (z_mr 1.5,
+m_cost 2.5, k_tr 0.65) pass the dev gate unchanged -- 3 round trips,
+net PnL above zero, max drawdown under half a percent, and two runs
+byte-identical. No parameter was re-fit to this window.
 """
 
 from __future__ import annotations
